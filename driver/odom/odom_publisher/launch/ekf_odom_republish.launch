@@ -1,0 +1,8 @@
+<launch>
+  <!-- ekf -->
+  <rosparam file="$(find odom_publisher)/config/run.yaml" command="load" />
+
+ <node pkg="robot_localization" type="ekf_localization_node" name="ekf_odom" output="screen">
+    <remap from="odometry/filtered" to="odom"/>
+ </node>
+</launch>

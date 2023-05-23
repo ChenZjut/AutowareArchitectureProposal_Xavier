@@ -1,0 +1,43 @@
+<launch>
+
+  <arg name="launch_driver" default="true" />
+
+  <group ns="lidar">
+
+    <!-- nodelet manager -->
+    <arg name="manager" default="lidar_nodelet_manager" />
+    <node pkg="nodelet" type="nodelet" name="$(arg manager)" args="manager" />
+
+    <group ns="top">
+      <include file="$(find sensing_launch)/launch/RS32.launch">
+      </include>
+    </group>
+
+    <!-- PointCloud Crop Mesurement Range -->
+    <node pkg="nodelet" type="nodelet" name="crop_box_filter" args="load pointcloud_preprocessor/crop_box_filter_nodelet $(arg manager)">
+      <remap from="~input" to="top/mirror_cropped/pointcloud_ex" />
+      <remap from="~output" to="mesurement_range_cropped/pointcloud" />
+      <param name="min_x" value="-50.0" />
+      <param name="max_x" value="100.0" />
+      <param name="min_y" value="-50.0" />
+      <param name="max_y" value="50.0" />
+      <remap from="~min_z" to="/vehicle_info/min_height_offset" />
+      <remap from="~max_z" to="/vehicle_info/max_height_offset" />
+
+      <param name="negative" value="False" />
+      <param name="input_frame" value="base_link" />
+      <param name="output_frame" value="base_link" />
+    </node>
+
+    <!-- PointCloud Ground Filter -->
+    <node pkg="nodelet" type="nodelet" name="ray_ground_filter" args="load pointcloud_preprocessor/ray_ground_filter_nodelet $(arg manager)">
+      <remap from="~input" to="mesurement_range_cropped/pointcloud" />
+      <remap from="~output" to="no_ground/pointcloud" />
+
+      <param name="general_max_slope" value="8.0" />
+      <param name="local_max_slope" value="7.0" />
+      <param name="min_height_threshold" value="0.05" />
+    </node>
+
+  </group>
+</launch>

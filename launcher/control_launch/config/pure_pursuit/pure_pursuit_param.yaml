@@ -1,0 +1,7 @@
+# -- system --
+control_period: 0.033
+
+# --algorithm
+lookahead_distance_ratio: 2.0
+min_lookahead_distance: 3.0
+reverse_min_lookahead_distance: 2.0

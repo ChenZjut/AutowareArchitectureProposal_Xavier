@@ -1,0 +1,11 @@
+<library path="lib/libroi_detected_object_fusion">
+
+  <class name="roi_detected_object_fusion/roi_detected_object_fusion_nodelet"
+	 type="roi_detected_object_fusion::RoiDetectedObjectFusionNodelet"
+	 base_class_type="nodelet::Nodelet">
+    <description>
+      fusion detected object and roi.
+    </description>
+  </class>
+
+</library>

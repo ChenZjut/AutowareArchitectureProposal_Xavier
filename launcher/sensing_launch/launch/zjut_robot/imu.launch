@@ -1,0 +1,14 @@
+<launch>
+
+  <arg name="launch_driver" default="true" />
+
+  <group ns="imu">
+
+<!--     <include file="$(find art_imu)/launch/imu.launch"> -->
+<!--     </include> -->
+
+    <!-- Relay -->
+    <node pkg="topic_tools" type="relay" name="relay" args="/imu_data /sensing/imu/imu_data" />
+  </group>
+
+</launch>

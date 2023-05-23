@@ -1,0 +1,4 @@
+<launch>
+    <node pkg="odom_publisher" name="odom_publisher" type="odom_publisher_node" output="screen">
+    </node>
+</launch>

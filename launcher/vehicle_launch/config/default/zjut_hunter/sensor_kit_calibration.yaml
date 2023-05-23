@@ -1,0 +1,35 @@
+sensor_kit_base_link2traffic_light_camera:
+  x: 0.60
+  y: 0.0
+  z: 0.45
+  roll: 0.0
+  pitch: 0.0
+  yaw: 0.0
+sensor_kit_base_link2R16_top_base_link:
+  x: 0.75
+  y: 0.0
+  z: 0.75
+  roll: 0.0
+  pitch: 0.0
+  yaw: 0.0
+sensor_kit_base_link2gnss:
+  x: 0.50
+  y: 0.0
+  z: 0.60
+  roll: 0.0
+  pitch: 0.0
+  yaw: 0.0
+sensor_kit_base_link2imu:
+  x: 0.58
+  y: 0.0
+  z: 0.45
+  roll: 0.0
+  pitch: 0.0
+  yaw: 0.0
+base_link2livox_front_base_link:
+  x: 3.290
+  y: 0.65485
+  z: 0.3016
+  roll: -0.021
+  pitch: 0.05
+  yaw: 0.872664444

@@ -1,0 +1,9 @@
+wheel_radius: 0.46
+wheel_width: 0.12
+wheel_base: 0.80 # between front wheel center and rear wheel center
+wheel_tread: 0.54 # between left wheel center and right wheel center
+front_overhang: 0.42 # between front wheel center and vehicle front
+rear_overhang: 0.45 # between rear wheel center and vehicle rear
+left_overhang: 0.30 # between left wheel center and vehicle left
+right_overhang: 0.30 # between right wheel center and vehicle right
+vehicle_height: 1.86

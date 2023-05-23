@@ -1,0 +1,11 @@
+<library path="lib/liblidar_centerpoint">
+
+  <class name="lidar_centerpoint/lidar_centerpoint_nodelet"
+	 type="centerpoint::LidarCenterPointNode"
+	 base_class_type="nodelet::Nodelet">
+    <description>
+      detected object by centerpoint.
+    </description>
+  </class>
+
+</library>

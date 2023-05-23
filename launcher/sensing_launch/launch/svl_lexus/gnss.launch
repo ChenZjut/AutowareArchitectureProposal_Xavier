@@ -1,0 +1,32 @@
+<launch>
+
+  <arg name="launch_driver" default="false" />
+
+  <group ns="gnss">
+    <!-- NMEA Sentence to Fix -->
+    <node pkg="nmea_navsat_driver" type="nmea_topic_driver" name="nmea_topic_driver_node" respawn="true">
+      <remap from="~nmea_sentence" to="/sensing/gnss/nmea_sentence"/>
+      <remap from="~fix" to="/sensing/gnss/fix"/>
+    </node>
+
+    <!-- NavSatFix to MGRS Pose -->
+    <include file="$(find gnss_poser)/launch/gnss_poser.launch">
+      <arg name="input_topic_fix" default="/sensing/gnss/fix" />
+      <arg name="input_topic_navpvt" default="/navpvt" />
+
+      <arg name="output_topic_gnss_pose" default="/sensing/gnss/pose" />
+      <arg name="output_topic_gnss_pose_cov" default="/sensing/gnss/pose_with_covariance" />
+      <arg name="output_topic_gnss_fixed" default="gnss_fixed" />
+
+      <arg name="base_frame" default="base_link" />
+      <arg name="gnss_base_frame" default="gnss_base_link" />
+      <arg name="gnss_frame" default="gnss_link" />
+      <arg name="map_frame" default="map" />
+
+      <arg name="coordinate_system" default="1" doc="0:UTM, 1:MGRS, 2:PLANE" />
+      <arg name="buff_epoch" default="6" />
+      <arg name="use_ublox_receiver" default="false" />
+    </include>
+
+  </group>
+</launch>

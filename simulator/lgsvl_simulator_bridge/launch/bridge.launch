@@ -1,0 +1,24 @@
+<launch>
+    <param name="/use_sim_time" value="true" />
+
+    <group ns="simulator">
+        <!-- image republish -->
+        <node name="image_decompresser" type="republish" pkg="image_transport" output="screen" args="compressed in:=/simulator/camera_node/image raw out:=/simulator/camera/image_raw">
+        </node>
+        <!-- nmea_sentence republish -->
+        <node pkg="lgsvl_simulator_bridge" type="nmea_republish.py" name="nmea_republish_node" respawn="true">
+            <param name="lgsvl_nmea_topic" value="/simulator/gnss/nmea_sentence"/>
+            <param name="out_nmea_topic" value="/sensing/gnss/nmea_sentence"/>
+        </node>
+        <!-- lgsvl topic republish -->
+        <node pkg="lgsvl_simulator_bridge" type="topic_convert.py" name="topic_convert_node" respawn="true">
+            <param name="input_ctrl_cmd" value="/control/control_cmd"/>
+            <param name="input_odom" value="/simulator/gnss/odom"/>
+            <param name="input_vehicle_odom" value="/simulator/vehicle/odom"/>
+            <param name="output_twist_topic" value="/simulator/vehicle_cmd"/>
+        </node>
+
+        <include file="$(find rosbridge_server)/launch/rosbridge_websocket.launch"/>
+    </group>
+
+</launch>

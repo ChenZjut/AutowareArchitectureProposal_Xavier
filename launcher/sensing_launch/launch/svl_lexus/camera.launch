@@ -1,0 +1,15 @@
+<launch>
+
+  <arg name="launch_driver" default="true" />
+  <arg name="camera_type" default="left" />
+
+  <group ns="camera">
+    <!-- <group ns="traffic_light">
+
+      <node pkg="topic_tools" type="relay" name="tl_camera_info_relay" args="$(arg camera_type)/camera_info camera_info" />
+      <node pkg="topic_tools" type="relay" name="tl_compressed_image_relay" args="$(arg camera_type)/image_raw/compressed image_raw/compressed" />
+    </group> -->
+    <node pkg="topic_tools" type="relay" name="relay_camera_info" args="/simulator/camera_node/camera_info /sensing/camera/traffic_light/camera_info" />
+    <node pkg="topic_tools" type="relay" name="relay" args="/simulator/camera/image_raw /sensing/camera/traffic_light/image_raw" />
+  </group>
+</launch>
